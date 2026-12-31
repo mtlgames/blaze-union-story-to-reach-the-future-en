@@ -2549,9 +2549,9 @@
 2140@44bf0	50,60,108,58	cap	caption	Units beside a\nfemale leader\njoin in!
 2140@49220	66,0,240,20	banner-r	title	Chain Battle Handicap
 2140@49220	219,19,34,3	menu	title	-
-2140@49220	187,16,31,5	under	portrait	2140@49220:187,97
+2140@49220	187,16,31,4	under	portrait	2140@49220:187,97
 2140@49220	253,19,32,1	under	portrait	2140@49220:253,97
-2140@49220	108,21,78,129	menu	ガーロット..	-
+2140@49220	112,21,74,129	menu	ガーロット..	-
 2140@49220	0,104,91,40	menu	caption	-
 2140@49220	113,23,73,17	cap-w	caption	1. Garlot
 2140@49220	113,48,73,17	cap-w	caption	2. Siskier

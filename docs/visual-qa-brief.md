@@ -40,13 +40,24 @@ Standing non-bugs, `ok` (the controller adds the game's own below):
 - the `■` in item No.270 (`■ Ark Bar■ch`) and its `?????` tag: the original blanks those letters on purpose (`■櫃バル■ク`);
 - English the game ships on art, however odd: `Must Entry!`, `Press to Entry.`, `If only advances.`, `Trophies for the future.`, `Save the record of War.`, `Make doll`, `Thunder bolt`.
 
-Accepted by the owner for v1.4 only (`docs/decisions.md` D20), known and open to fix later: `ok`, and name each one you see in the
-note. Only these; anything else on the same sheet is judged as usual:
+Accepted by the owner for v1.4 only (`docs/decisions.md` D20 and D21), known and open to fix later: `ok`, and name each one you see in
+the note. Also for v1.4 only (D21): a flaw v1.3 already has, and that v1.4 does not make worse, is `ok`; name it in the note and say
+where you saw it in v1.3's shots. A flaw that is new or worse than in v1.3 is an `issue`, and so is one you can't find in v1.3:
 - the one-word last line in `combat_tip`, `ending_7`, `extras_item_5`, `extras_item_31`, `extras_item_47`, `extras_item_64` and
   `tutorial_map`;
 - `Doll craft` on the card page's title art, where the list says `Doll Craft`;
 - stray pixels on the `BGM Play` button, the `Equip` label (`prep_status`), left of the names in the weapon list, and in the horse icon;
-- small Japanese inside the map screenshots of the tutorial pages "Move Your Units" and "Use Your Remaining Move!".
+- small Japanese inside the map screenshots of the tutorial pages "Move Your Units" and "Use Your Remaining Move!";
+- cut-off text: `Guard` (reads `Guar`, `union`), the last t of `Street` (`prep_map`, `menu_bigmap`), the W of `Win Rate` (`prep_status`),
+  the top of `All Ace Types OK!` ("First, Pick a Card!"), and about 1 px off the top of the stage titles in 2_01_B, 3_07_B, 3_12_B,
+  5_03_B, 6_04_B, 6_04_C and 7_06_A;
+- tutorial pages: small Japanese in the battle screenshot of "Enemies Use Skills Too!" and faint smears by its caption; smears on
+  "Final Check Before Battle"; orange specks on "First, Pick a Card!"; the red smear on "When All Is Done, End Turn"; the grey bar on
+  "Conditions for Using Skills"; specks or notches of a pixel or so on "Use Your Remaining Move!", "Move Your Units", "What Cards
+  Decide" and "Eater's Traits";
+- stray pixels at the `Equipped` and `Morale Recovery` headers, right of `Voice`, beside `None` (`victory`), left of `Mor` (`field_info`);
+- the one-word last line in 1_04_AP, 1_06_AP, 5_06_AP, `menu03_000`, `menu06_000` and `menu12_000`;
+- `Story Data` left over its bar (`save_prompt`), and `memory` 1 px below its box (`extras_sound`).
 
 ## Verdicts
 Write your verdict file once you have read every sheet, one line per id in the chunk:
