@@ -11,6 +11,9 @@ Updated at the end of every session. Keep it to what the next session needs; his
   back, smears gone, art copied from the other strips) and "How Links Extend" (two specks). The next review found two flaws this
   fix had added on "Chain Battle Handicap" (arrow tip cut, 1 px line by Garlot's hair): two boxes trimmed in `data/gfx.tsv`. Open to
   fix later: the lists in D20, D21 and D22.
+  **Published as v1.4** (owner asked): tour 12 (`work/qa/tour12`, 110/110 scenes, 151/151 stages, 19 of them only on reruns after
+  timeouts), 14 sheets ok after D22, `release.py --version 1.4 --no-build` exit 0, patch sha1 `196e0a3d`, ISO `909f68fa`. Not tested
+  on hardware. Issue #10 left open. Next: branch `fix/issue-10-outlines` fixes most of D22 (not built or toured yet).
 - **2026-11-18, issue #9 (building from source failed: Yggdra ISO and decrypted EBOOT undocumented):** README build
   section now lists both and the PPSSPP `DumpFileTypes = 7` steps; `rom.sha1` pins `work/exe/EBOOT.dump.bin`
   (`8788cf63`), so `check_rom.py` names any missing input before the build starts. Docs only, no rebuild needed.
