@@ -25,6 +25,19 @@ def test_erase_takes_the_caption_and_leaves_white_art_beside_it():
     assert all(img.getpixel((x, y)) == (255, 255, 255, 255) for x in range(26, 36) for y in range(8, 16))
 
 
+def test_cut_leaves_a_hole_that_under_fills_from_the_same_picture(monkeypatch):
+    img = Image.new("RGBA", (60, 40), (200, 90, 90, 255))
+    img.paste((10, 120, 200, 255), (12, 4, 14, 16))  # art the caption covers, whole in the copy 20 px below
+    img.paste((10, 120, 200, 255), (12, 24, 14, 36))
+    img.paste((0, 0, 0, 255), (6, 6, 24, 14))
+    img.paste((253, 222, 65, 255), (8, 8, 22, 12))
+    clean = img.crop((0, 20, 60, 40))
+    monkeypatch.setattr(sprite, "image", lambda label: img)
+    rows = [((2, 2, 30, 16), "cut", "", ""), ((2, 2, 30, 16), "under", "", ":2,22")]
+    assert gen_gfx.english("x", rows[:1]).getpixel((12, 10))[3] == 0
+    assert gen_gfx.english("x", rows).crop((0, 0, 60, 20)).tobytes() == clean.tobytes()
+
+
 @pytest.mark.skipif(not (gfx.CPK / "02140.bin").is_file() or not ygg.ISO.is_file(), reason="needs work/cpk and rom/")
 def test_tutorial_pages_keep_their_art():
     """Issue #10: outside every row's box a tutorial page keeps its bright pixels; only a caption's soft shadow goes."""

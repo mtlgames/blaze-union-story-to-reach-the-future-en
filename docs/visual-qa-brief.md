@@ -40,6 +40,14 @@ Standing non-bugs, `ok` (the controller adds the game's own below):
 - the `■` in item No.270 (`■ Ark Bar■ch`) and its `?????` tag: the original blanks those letters on purpose (`■櫃バル■ク`);
 - English the game ships on art, however odd: `Must Entry!`, `Press to Entry.`, `If only advances.`, `Trophies for the future.`, `Save the record of War.`, `Make doll`, `Thunder bolt`.
 
+Accepted by the owner for v1.4 only (`docs/decisions.md` D20), known and open to fix later: `ok`, and name each one you see in the
+note. Only these; anything else on the same sheet is judged as usual:
+- the one-word last line in `combat_tip`, `ending_7`, `extras_item_5`, `extras_item_31`, `extras_item_47`, `extras_item_64` and
+  `tutorial_map`;
+- `Doll craft` on the card page's title art, where the list says `Doll Craft`;
+- stray pixels on the `BGM Play` button, the `Equip` label (`prep_status`), left of the names in the weapon list, and in the horse icon;
+- small Japanese inside the map screenshots of the tutorial pages "Move Your Units" and "Use Your Remaining Move!".
+
 ## Verdicts
 Write your verdict file once you have read every sheet, one line per id in the chunk:
 `id<TAB>ok|issue<TAB>what and where` (for an issue: which tile, which text, what is wrong).

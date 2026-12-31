@@ -76,8 +76,12 @@ STYLES = {
     # label, tools/ygg.py), for art both games share
     "ygg": dict(clear="ygg"),
     # clean art put beneath what the box holds, to rebuild art a cleared caption covered: English column = the original
-    # sprite and the corner to copy from, "LABEL:x,y", or "LABEL:x,y,f" for that piece mirrored left to right
+    # sprite and the corner to copy from, "LABEL:x,y", or "LABEL:x,y,f" for that piece mirrored left to right. No LABEL:
+    # this picture as cleaned by the rows above, for art that repeats in it
     "under": dict(clear="under"),
+    # a yellow caption out, with a pixel more around it but nothing outside the box, the hole left clear for "under" rows
+    # (issue #10: over detailed art the smooth fill of "cap" shows as a smear)
+    "cut": dict(clear="cut"),
     # English art with no font of ours (the serif card headers 2642@19030+): letters spliced from the game's own
     # English words. English column = parts joined by "+": "LABEL:x0-x1" (columns of that sprite, rows from the
     # box top, or from row y with "LABEL:x0-x1@y") or "_N" (N px of space); squeezed to the box width if wider.
@@ -222,6 +226,12 @@ def draw(img, box, style, en, s=1.0):
         inpaint(img, box, yellow=True)
     elif st["clear"] in ("yellow", "white"):
         erase(img, box, white=st["clear"] == "white")
+    elif st["clear"] == "cut":
+        import numpy as np
+        from scipy import ndimage as ndi
+        a = np.array(img)
+        a[ndi.binary_dilation(caption_mask(a.astype(float), box))] = 0
+        img.paste(Image.fromarray(a).crop((x, y, x + w, y + h)), (x, y))
     elif st["clear"] == "pill":
         import numpy as np
         a = np.array(img.crop((x, y, x + w, y + h))).astype(int)
@@ -240,10 +250,10 @@ def draw(img, box, style, en, s=1.0):
             xs = [i for i in range(x, x + w) if px[i, j][3] > 200 and min(px[i, j][:3]) > 245]
             for i in range(x, x + w):
                 px[i, j] = (253, 252, 252, 255) if len(xs) > w // 4 and xs[0] <= i <= xs[-1] else (0, 0, 0, 0)
-    if isinstance(st["fill"], tuple):
-        fills, dark = [st["fill"]] * h, st["stroke"][1] if st["stroke"] else (0, 0, 0)
     if not en:
         return
+    if isinstance(st["fill"], tuple):
+        fills, dark = [st["fill"]] * h, st["stroke"][1] if st["stroke"] else (0, 0, 0)
     hw = 2 if st.get("halo") else 0
     tw, th = max(int(w * s) - hw, 1), max(int(h * s) - hw, 6)
     if st.get("rot"):  # vertical Japanese: English reads top to bottom, turned 90 degrees clockwise
@@ -446,7 +456,7 @@ def english(label, items, s=1.0):
         elif style == "under":
             (x, y, w, h), (lab, at) = box, en.split(":")
             sx, sy, *flip = at.split(",")
-            art = sprite.image(lab).convert("RGBA").crop((int(sx), int(sy), int(sx) + w, int(sy) + h))
+            art = (sprite.image(lab) if lab else img).convert("RGBA").crop((int(sx), int(sy), int(sx) + w, int(sy) + h))
             art = art.transpose(Image.FLIP_LEFT_RIGHT) if flip else art
             art.alpha_composite(img.crop((x, y, x + w, y + h)))
             img.paste(art, (x, y))

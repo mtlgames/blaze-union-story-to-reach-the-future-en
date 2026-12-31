@@ -2594,8 +2594,39 @@
 2140@763b0	110,22,194,1	menu	title	-
 2140@763b0	66,19,238,3	under	strip	2140@6d110:73,48
 2140@763b0	110,22,194,1	under	strip	2140@6d110:117,51
-2140@763b0	152,35,166,33	cap-l	caption	1. Hold □ to fill the\nCharge gauge
-2140@763b0	152,93,153,18	cap-l	caption	2. Release when full!
+2140@763b0	145,37,54,34	cut	caption	-
+2140@763b0	199,35,120,36	cut	caption	-
+2140@763b0	145,92,161,20	cut	caption	-
+2140@763b0	226,32,78,28	under	strip 2	:226,76
+2140@763b0	254,45,20,2	under	hourglass	:254,43
+2140@763b0	256,47,17,6	under	hourglass	2140@81370:281,106
+2140@763b0	247,48,26,12	under	hill, strip 3	:247,136
+2140@763b0	239,56,8,4	under	hill, strip 3	:239,144
+2140@763b0	273,57,31,3	under	hill, strip 3	:273,145
+2140@763b0	273,47,4,10	under	hill	:277,47
+2140@763b0	273,51,31,6	under	hill	:273,45
+2140@763b0	243,53,4,3	under	hill	:247,53
+2140@763b0	253,47,3,1	under	hill	:253,48
+2140@763b0	199,32,32,4	under	gauge line	:229,32
+2140@763b0	160,38,5,4	menu	caption	-
+2140@763b0	151,37,33,2	under	lettering edge	:117,37
+2140@763b0	145,36,47,10	under	background	:90,43
+2140@763b0	192,36,47,10	under	background	:90,43
+2140@763b0	239,36,18,10	under	background	:90,43
+2140@763b0	145,46,47,10	under	background	:90,43
+2140@763b0	192,46,47,10	under	background	:90,43
+2140@763b0	239,46,12,10	under	background	:90,43
+2140@763b0	145,56,47,4	under	background	:90,43
+2140@763b0	192,56,47,4	under	background	:90,43
+2140@763b0	110,63,194,9	under	strip 1	:110,19
+2140@763b0	145,81,159,23	under	strip 1	:145,37
+2140@763b0	110,107,194,5	under	strip 1	:110,19
+2140@763b0	94,19,6,4	menu	title	-
+2140@763b0	94,19,6,4	under	strip 2	:94,63
+2140@763b0	98,135,152,15	cut	caption	-
+2140@763b0	98,135,152,13	under	strip 1	:98,47
+2140@763b0	124,37,128,31	cap-l	caption	1. Hold □ to fill the\nCharge gauge
+2140@763b0	124,93,130,18	cap-l	caption	2. Release when full!
 2140@763b0	103,130,141,18	cap-l	caption	Gauge empties at once!
 2140@763b0	12,41,40,13	cap-w	caption	Banish
 2140@763b0	12,87,40,13	cap-w	caption	Banish
@@ -2625,7 +2656,7 @@
 2140@a1ad0	210,125,26,25	under	cell	2140@a1ad0:21,21
 2140@a1ad0	99,88,153,50	cap	caption	A formation may include\na catapult\n(charges only)
 2140@a7170	66,0,240,20	banner-r	title	How Links Extend
-2140@a7170	186,20,60,1	menu	title	-
+2140@a7170	186,20,87,1	menu	title	-
 2140@a7170	14,110,234,40	menu	caption	-
 2140@a7170	184,99,26,26	under	cell	2140@a7170:158,21
 2140@a7170	236,99,26,26	under	cell	2140@a7170:158,21
