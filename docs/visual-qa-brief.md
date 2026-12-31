@@ -59,6 +59,13 @@ where you saw it in v1.3's shots. A flaw that is new or worse than in v1.3 is an
 - the one-word last line in 1_04_AP, 1_06_AP, 5_06_AP, `menu03_000`, `menu06_000` and `menu12_000`;
 - `Story Data` left over its bar (`save_prompt`), and `memory` 1 px below its box (`extras_sound`).
 
+Accepted by the owner for v1.4's build `909f68fa` only (D22), though v1.3 does not have them: `ok`, and name each one in the note:
+- "Weapon Matchups (1)" and "(2)": black arrows uneven or thicker by about 1 px, one arrowhead corner squared off;
+- "Archer Units", "Eater's Traits (Female)" and "(Male)": the right edge of a ring squared off;
+- "Mission Select": the white place-name bar 1 px taller, its bottom corners stepped;
+- any other tiny picture flaw of the same kind (an outline or edge off by about 1 px). Text that can't be read, missing art or
+  anything broken for players is still an `issue`.
+
 ## Verdicts
 Write your verdict file once you have read every sheet, one line per id in the chunk:
 `id<TAB>ok|issue<TAB>what and where` (for an issue: which tile, which text, what is wrong).
