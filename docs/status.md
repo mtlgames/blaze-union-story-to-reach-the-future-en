@@ -2,6 +2,12 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
+- **2026-12-31, issue #10 (tutorial pages: art cut off beside captions, "Pow." and pointer lines gone on "What Cards Decide"):**
+  reproduced on v1.3. The `cap` clear spread from a caption's black outline into any bright art touching it. `gen_gfx.erase()` now
+  takes the caption's own lettering only; the 2140 rows were re-boxed, 38 of 42 pictures changed, no other file on the disc did.
+  All 42 seen in PPSSPP through the Tutorial list (`docs/re/debug.md`), three tests added. Build `feeda0eb`: check, verify and patch
+  round trip pass. Left as in the original: Nessiah's raised book hides "Bow wins!" on "Weapon Matchups (3)" in one pose; the battle
+  screenshot on "Enemies Use Skills Too!" still has small Japanese. Not released, no full scene tour, not tested on hardware.
 - **2026-11-18, issue #9 (building from source failed: Yggdra ISO and decrypted EBOOT undocumented):** README build
   section now lists both and the PPSSPP `DumpFileTypes = 7` steps; `rom.sha1` pins `work/exe/EBOOT.dump.bin`
   (`8788cf63`), so `check_rom.py` names any missing input before the build starts. Docs only, no rebuild needed.

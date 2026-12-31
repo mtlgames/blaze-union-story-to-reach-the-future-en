@@ -97,6 +97,8 @@ and 12 work; 15, 30 and 11 end the emulator.
 - **Endings:** `--req 0x200 --var 0xb=N`: mode 0 calls 0x11EC84(module, var 0xB), mode 36.
 - **Story variables:** byte at state + 0x20 + n for n < 0x57 (0x4FE4, 0x4D44). Flag test 0x4BA0(state, n): bit n of the words
   from state + 0.
+- **Every tutorial:** the Tutorial Corner list (names 0x286634) shows the entries whose flag is set, 0x44-0x57: poke `F0 FF FF` at
+  state + 8 on the field, then Main Menu, Tutorial. Its 20 entries hold the 2140 pages.
 
 ## Players' savestates and texture rects
 

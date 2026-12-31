@@ -53,9 +53,11 @@ STYLES = {
     "panel-k": dict(font="SourceSans3-Bold.ttf", fill=(255, 255, 255), stroke=None, clear=(0, 0, 0, 255), align="c"),
     "pic-red": dict(font="SourceSans3-Bold.ttf", fill=(200, 30, 60), stroke=(1, (255, 255, 255)), clear=None, align="l", max=15),
     "pic-cream": dict(font="SourceSans3-Bold.ttf", fill=(245, 230, 170), stroke=(1, (60, 30, 20)), clear=None, align="l", max=14),
-    # tutorial captions, yellow or white over art or bare alpha: bright lettering is inpainted, English drawn in place
-    "cap": dict(font="SourceSans3-Bold.ttf", fill=(255, 236, 96), stroke=(2, (0, 0, 0)), clear="ink", align="c", max=14),
-    "cap-w": dict(font="SourceSans3-Bold.ttf", fill=(255, 255, 255), stroke=(2, (0, 0, 0)), clear="ink", align="c", max=18),
+    # tutorial captions, yellow or white over art or bare alpha: the lettering alone is erased (erase()), English drawn
+    # in place. EN "-" erases only, then "cap" in a box of its own draws where no Japanese is left
+    "cap": dict(font="SourceSans3-Bold.ttf", fill=(255, 236, 96), stroke=(2, (0, 0, 0)), clear="yellow", align="c", max=14),
+    "cap-l": dict(font="SourceSans3-Bold.ttf", fill=(255, 236, 96), stroke=(2, (0, 0, 0)), clear="yellow", align="l", max=14),
+    "cap-w": dict(font="SourceSans3-Bold.ttf", fill=(255, 255, 255), stroke=(2, (0, 0, 0)), clear="white", align="c", max=18),
     "cardcap": dict(font="SourceSans3-Bold.ttf", fill=(255, 255, 255), stroke=(2, (0, 0, 0)), clear="alpha", align="c", max=20),
     "tag": dict(font="SourceSans3-Bold.ttf", fill=(255, 240, 210), stroke=(1, (40, 30, 20)), clear="ink", align="l", max=10),
     # credit blocks: one row per text line; the small line sizes keep long names narrow in their fixed canvases
@@ -73,6 +75,9 @@ STYLES = {
     # official English: the box is copied, unscaled, from the same box of Yggdra Union's sprite (English column = its
     # label, tools/ygg.py), for art both games share
     "ygg": dict(clear="ygg"),
+    # clean art put beneath what the box holds, to rebuild art a cleared caption covered: English column = the original
+    # sprite and the corner to copy from, "LABEL:x,y", or "LABEL:x,y,f" for that piece mirrored left to right
+    "under": dict(clear="under"),
     # English art with no font of ours (the serif card headers 2642@19030+): letters spliced from the game's own
     # English words. English column = parts joined by "+": "LABEL:x0-x1" (columns of that sprite, rows from the
     # box top, or from row y with "LABEL:x0-x1@y") or "_N" (N px of space); squeezed to the box width if wider.
@@ -215,6 +220,8 @@ def draw(img, box, style, en, s=1.0):
         inpaint(img, box)
     elif st["clear"] == "ink":
         inpaint(img, box, yellow=True)
+    elif st["clear"] in ("yellow", "white"):
+        erase(img, box, white=st["clear"] == "white")
     elif st["clear"] == "pill":
         import numpy as np
         a = np.array(img.crop((x, y, x + w, y + h))).astype(int)
@@ -273,7 +280,7 @@ def draw(img, box, style, en, s=1.0):
 def inpaint(img, box, letters=False, yellow=False, mask=None):
     """Remove white outlined lettering in box: mask its fill plus 3 px of outline, then fill the mask from what is
     around it (premultiplied RGBA, 4-neighbour mean), so art and transparency outside the letters stay.
-    yellow=True (tutorial captions, white or yellow): the mask is the bright lettering in the box and the outline joined
+    yellow=True (style tag, on bare alpha; it runs into bright art that touches the outline, so not for captions): the mask is the bright lettering in the box and the outline joined
     to it, up to 9 px past the box.
     letters=True (pill words, any fill colour): mask the black outline, the white halo and what they enclose, then
     snap the box's alpha to 0 or 255 (the fill blends transparency and pill at the pill's edge).
@@ -340,6 +347,67 @@ def inpaint(img, box, letters=False, yellow=False, mask=None):
     img.paste(Image.fromarray(a.round().clip(0, 255).astype("uint8")), (X0, Y0))
 
 
+def caption_mask(a, box, white=False):
+    """The tutorial caption in box of an RGBA float array: its fill (one yellow ramp, or white), 2 px of black outline
+    and the soft shadow, which is dark. Bright art next to the outline is not part of it (issue #10: "Pow." went)."""
+    import numpy as np
+    from scipy import ndimage as ndi
+    x, y, w, h = box
+    r, g, b, al = (a[..., i] for i in range(4))
+    inbox = np.zeros(r.shape, bool)
+    inbox[max(y, 0):y + h, max(x, 0):x + w] = True
+    if white:
+        fill = a[..., :3].min(axis=2) > 120
+    else:
+        fill = (r >= 90) & (abs(g - .85 * r) < .08 * r) & (b < .45 * r)
+    fill &= (al > 60) & inbox
+    d = ndi.distance_transform_edt(~fill) if fill.any() else np.full(r.shape, 99.)
+    dark = a[..., :3].max(axis=2) < 70
+    m = (d < 2.3) | (d < 5) & dark & (al == 255) | (d < 9) & dark & (al < 255)
+    m |= ndi.binary_closing(np.pad(fill, 9), iterations=8)[9:-9, 9:-9] & (a[..., :3].max(axis=2) < 12)  # between glyphs
+    return m & (al > 0) & (inbox if white else True)
+
+
+def erase(img, box, white=False):
+    """Remove a tutorial caption (caption_mask). A masked pixel is art if art stands both above or below it and left or
+    right of it, else it goes transparent; art is filled smoothly from the art around it."""
+    import numpy as np
+    from scipy import ndimage as ndi
+    a = np.array(img).astype(float)
+    m = caption_mask(a, box, white)
+    art = ~m & (a[..., 3] > 200)
+
+    def nearest(ax, rev):  # is the nearest unmasked pixel in this direction art?
+        k, v = (np.flip(m, ax), np.flip(art, ax)) if rev else (m, art)
+        k, v = np.moveaxis(k, ax, 0), np.moveaxis(v, ax, 0).copy()
+        for i in range(1, len(v)):
+            v[i] = np.where(k[i], v[i - 1], v[i])
+        v = np.moveaxis(v, 0, ax)
+        return np.flip(v, ax) if rev else v
+
+    fill = m & (nearest(0, 0) | nearest(0, 1)) & (nearest(1, 0) | nearest(1, 1))
+    a[m | (a[..., 3] == 0)] = 0  # clear pixels are white in the sprites: English edges drawn on them would show pale dots
+    if fill.any():
+        ys, xs = np.nonzero(fill)
+        crop = slice(max(ys.min() - 1, 0), ys.max() + 2), slice(max(xs.min() - 1, 0), xs.max() + 2)
+        f = np.pad(fill[crop], 1)  # the border keeps roll's wrap-around out
+        known = np.pad(art[crop], 1).astype(float)
+        c = np.pad(a[crop][..., :3], ((1, 1), (1, 1), (0, 0))) * known[..., None]
+        near = lambda v: sum(np.roll(v, s, (0, 1)) for s in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        while (new := f & (known == 0) & (near(known) > 0)).any():
+            c[new] = near(c)[new] / near(known)[new][:, None]
+            known[new] = 1
+        f &= known > 0  # a pocket no art touches stays clear
+        n = near(known)[f][:, None]
+        for _ in range(60):
+            c[f] = near(c)[f] / n
+        f, c = f[1:-1, 1:-1], c[1:-1, 1:-1]
+        a[crop][f] = np.concatenate([c[f], np.full((f.sum(), 1), 255.)], axis=1)
+    lab, _ = ndi.label(a[..., 3] > 0, np.ones((3, 3)))
+    a[(np.bincount(lab.ravel()) <= 14)[lab]] = 0  # specks of a caption or title; the pages' art has no blob this small
+    img.paste(Image.fromarray(a.round().clip(0, 255).astype("uint8")), (0, 0))
+
+
 def splice(spec, box, s=1.0, lap=2):
     """-> a box-sized RGBA of the parts of a `splice` row, left-aligned; s < 1 shrinks it (fitted())."""
     x, y, w, h = box
@@ -375,6 +443,13 @@ def english(label, items, s=1.0):
             import ygg
             x, y, w, h = box
             img.paste(ygg.image(en).crop((x, y, x + w, y + h)), (x, y))
+        elif style == "under":
+            (x, y, w, h), (lab, at) = box, en.split(":")
+            sx, sy, *flip = at.split(",")
+            art = sprite.image(lab).convert("RGBA").crop((int(sx), int(sy), int(sx) + w, int(sy) + h))
+            art = art.transpose(Image.FLIP_LEFT_RIGHT) if flip else art
+            art.alpha_composite(img.crop((x, y, x + w, y + h)))
+            img.paste(art, (x, y))
         elif STYLES[style].get("clear") == "splice":
             img.paste(splice(en, box, s, STYLES[style]["lap"]), box[:2])
         else:

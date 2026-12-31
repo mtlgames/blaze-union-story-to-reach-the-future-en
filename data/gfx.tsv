@@ -2502,154 +2502,224 @@
 2112@79e90	0,0,199,18	credit-role	credit role	Executive Producer
 2112@79e90	0,18,199,18	credit	credit name	Takeshi Yamafuji
 2140@400	64,0,240,20	banner-r	title	First, Pick a Card!
-2140@400	18,113,207,37	cap	caption	Choose with the D-pad,\nconfirm with ○!
-2140@400	203,28,101,12	panel-k	タクティクスカード選択	Tactics Card Select
-2140@400	203,40,101,10	panel-k	残りカード数 5枚	Cards Left: 5
-2140@400	210,79,28,10	paper	バニッシュ	Banish
-2140@400	235,111,68,8	paper	エースタイプが全員OK!	All Ace Types OK!
+2140@400	18,116,162,32	cap	caption	-
+2140@400	112,117,104,25	cap-w	ズ義賊団進撃！	-
+2140@400	172,120,52,19	cap-w	進撃！	Advances!
+2140@400	36,115,134,34	cap	caption	Choose with the D-pad,\nconfirm with ○!
+2140@400	203,28,101,12	panel-k	caption	Tactics Card Select
+2140@400	203,40,101,10	panel-k	caption	Cards Left: 5
+2140@400	210,79,28,10	paper	caption	Banish
+2140@400	230,111,73,8	paper	caption	All Ace Types OK!
 2140@8ef0	64,0,240,20	banner-r	title	What Cards Decide
-2140@8ef0	38,24,104,18	cap	caption	Ace Type
-2140@8ef0	218,40,44,20	cap	caption	Power
-2140@8ef0	36,101,48,17	cap	caption	Move
-2140@8ef0	225,108,47,18	cap	caption	Skill
+2140@8ef0	38,25,85,18	cap	caption	-
+2140@8ef0	60,24,62,18	cap	caption	Ace Type
+2140@8ef0	216,43,44,18	cap	caption	Power
+2140@8ef0	36,100,46,18	cap	caption	-
+2140@8ef0	45,100,37,18	cap	caption	Move
+2140@8ef0	82,102,24,14	under	leader line	2140@8ef0:82,102
+2140@8ef0	228,107,46,18	cap	caption	-
+2140@8ef0	227,107,46,18	cap-l	caption	Skill
 2140@8ef0	182,84,58,13	paper	caption	Steal
 2140@dbf0	63,0,240,20	banner-r	title	Move Your Units
-2140@dbf0	18,116,134,34	cap	caption	○ button catches\na unit!
+2140@dbf0	18,118,138,32	cap	caption	-
+2140@dbf0	72,116,78,34	cap	caption	Press ○ to\ncatch a unit!
 2140@16880	64,0,240,20	banner-r	title	Where Can Units Move?
-2140@16880	90,78,112,30	cap	caption	Move a unit with\nthe D-pad!
+2140@16880	89,72,113,34	cap-l	caption	Move a unit with\nthe D-pad!
 2140@1a240	64,0,240,20	banner-r	title	Switching to Attack Mode
-2140@1a240	18,120,120,30	cap	caption	□ button for\nAttack Mode!
+2140@1a240	18,118,107,31	cap	caption	-
+2140@1a240	50,116,76,34	cap	caption	□ button for\nAttack Mode!
 2140@230b0	64,0,240,20	banner-r	title	Reading the Battle Marks
-2140@230b0	180,28,76,20	cap	caption	Favored
-2140@230b0	180,90,76,22	cap	caption	Unfavored
+2140@230b0	180,26,73,18	cap	caption	Favored
+2140@230b0	180,91,73,18	cap	caption	Unfavored
 2140@25d60	63,0,240,20	banner-r	title	Final Check Before Battle
-2140@25d60	18,129,164,20	cap	caption	○ button to fight!
-2140@25d60	158,80,78,16	cap-w	caption	Union Formed!
-2140@25d60	145,96,107,30	cap-w	caption	Ready to Fight?
+2140@25d60	18,132,163,18	cap	caption	-
+2140@25d60	157,80,80,17	cap	caption	-
+2140@25d60	157,80,80,17	cap-w	caption	Union Formed!
+2140@25d60	142,97,110,28	cap-w	caption	Ready to Fight?
+2140@25d60	28,131,154,18	cap	caption	Press ○ to start the battle!
 2140@2e680	65,0,240,20	banner-r	title	Use Your Remaining Move!
-2140@2e680	18,116,117,34	cap	caption	Move the same way\nas before
+2140@2e680	18,117,108,33	cap	caption	-
+2140@2e680	44,116,82,34	cap	caption	Move the same\nway as before
 2140@37690	64,0,240,20	banner-r	title	When All Is Done, End Turn
-2140@37690	18,132,142,18	cap	caption	○ button: End Turn
-2140@37690	175,116,127,32	cap-w	caption	End Turn?
+2140@37690	17,130,142,18	cap-l	caption	○ button: End Turn
+2140@37690	175,113,129,36	cap-w	caption	End Turn?
 2140@40370	64,0,240,20	banner-r	title	Formations (X Type)
 2140@40370	50,60,108,58	cap	caption	Units diagonal\nto a male leader\njoin in!
 2140@44bf0	64,0,240,20	banner-r	title	Formations (+ Type)
-2140@44bf0	50,68,108,49	cap	caption	Units beside a\nfemale leader\njoin in!
+2140@44bf0	50,60,108,58	cap	caption	Units beside a\nfemale leader\njoin in!
 2140@49220	66,0,240,20	banner-r	title	Chain Battle Handicap
-2140@49220	115,26,67,16	cap	caption	1. Garlot
-2140@49220	115,51,67,16	cap	caption	2. Siskier
-2140@49220	115,78,67,16	cap	caption	3. Jenon
-2140@49220	115,104,67,16	cap	caption	4. Garlot
-2140@49220	115,131,67,16	cap	caption	5. Siskier
-2140@49220	5,110,75,32	cap	caption	Fewer members\nin chain battles
+2140@49220	219,19,34,3	menu	title	-
+2140@49220	187,16,31,5	under	portrait	2140@49220:187,97
+2140@49220	253,19,32,1	under	portrait	2140@49220:253,97
+2140@49220	108,21,78,129	menu	ガーロット..	-
+2140@49220	0,104,91,40	menu	caption	-
+2140@49220	113,23,73,17	cap-w	caption	1. Garlot
+2140@49220	113,48,73,17	cap-w	caption	2. Siskier
+2140@49220	113,74,73,17	cap-w	caption	3. Jenon
+2140@49220	113,100,73,17	cap	caption	4. Garlot
+2140@49220	113,127,73,17	cap	caption	5. Siskier
+2140@49220	4,106,87,34	cap	caption	Fewer members\nin chain battles
 2140@4e9e0	65,0,240,20	banner-r	title	Check the Icons Too!
-2140@4e9e0	18,118,172,33	cap	caption	Move onto town and village\nicons for events!
+2140@4e9e0	17,116,176,34	cap-l	caption	Move onto town and village\nicons for events!
 2140@577d0	64,0,240,20	banner-r	title	Weapon Matchups (1)
-2140@577d0	115,29,71,17	cap	caption	Spear wins!
-2140@577d0	232,82,73,18	cap	caption	Axe wins!
-2140@577d0	82,116,73,18	cap	caption	Sword wins!
+2140@577d0	115,22,73,20	cap	caption	Spear wins!
+2140@577d0	148,43,42,20	under	arrow	2140@577d0:148,43
+2140@577d0	231,73,73,20	cap	caption	Axe wins!
+2140@577d0	83,109,73,20	cap	caption	Sword wins!
 2140@5b770	65,0,240,20	banner-r	title	Weapon Matchups (2)
-2140@5b770	62,28,134,18	cap	caption	Sword, Spear, Axe win!
-2140@5b770	232,80,73,18	cap	caption	Staff wins!
-2140@5b770	85,118,73,18	cap	caption	Bow wins!
+2140@5b770	62,21,130,20	cap	caption	Sword, Spear, Axe win!
+2140@5b770	230,72,73,20	cap	caption	Staff wins!
+2140@5b770	87,112,73,20	cap	caption	Bow wins!
 2140@60840	63,0,240,20	banner-r	title	Archer Units
-2140@60840	122,32,180,16	cap	caption	Charging: no counterattack
-2140@60840	122,84,188,18	cap	caption	Charged: can't counter
-2140@659c0	65,0,240,20	banner-r	title	Conditions for Using Skills
-2140@659c0	5,24,97,34	cap	caption	Chosen card's\nAce Type
+2140@60840	121,31,182,18	cap-l	caption	Charging: no counterattack
+2140@60840	121,83,190,18	cap-l	caption	Charged: can't counter
+2140@659c0	62,0,243,20	banner-r	title	Conditions for Using Skills
+2140@659c0	4,24,97,16	cap	caption	-
+2140@659c0	12,39,80,17	cap	caption	-
+2140@659c0	4,23,88,34	cap	caption	Chosen card's\nAce Type
+2140@659c0	221,21,80,38	menu	caption	-
+2140@659c0	247,21,26,26	under	cell	2140@659c0:143,21
+2140@659c0	221,47,26,26	under	cell	2140@659c0:143,21
 2140@659c0	222,24,78,34	cap	caption	Leader's\nWeapon Type
-2140@659c0	15,130,167,18	cap	caption	They must match!
+2140@659c0	14,131,150,18	cap	caption	-
+2140@659c0	143,125,26,25	menu	cell	-
+2140@659c0	143,125,26,25	under	cell	2140@659c0:143,21
+2140@659c0	14,131,150,18	cap	caption	They must match!
 2140@6d110	64,0,240,20	banner-r	title	Check the Skill Type
-2140@6d110	60,28,235,16	cap	caption	When the gauge fills, look here!
-2140@6d110	36,70,52,10	cap-w	caption	Shield Barrier
-2140@6d110	36,118,52,10	cap-w	caption	Refreshment
-2140@763b0	66,0,240,20	banner-r	title	Using Charge Skills
-2140@763b0	152,34,163,32	cap	caption	1. Hold □ to fill the\nCharge gauge
-2140@763b0	152,90,163,18	cap	caption	2. Release when full!
-2140@763b0	105,128,145,18	cap	caption	Gauge empties at once!
-2140@763b0	14,40,30,12	cap-w	caption	Banish
-2140@763b0	14,86,30,12	cap-w	caption	Banish
-2140@763b0	14,128,30,12	cap-w	caption	Banish
+2140@6d110	58,26,237,18	cap	caption	When the gauge fills, look here!
+2140@6d110	36,70,54,13	cap-w	caption	Shield Barrier
+2140@6d110	36,118,54,13	cap-w	caption	Refreshment
+2140@763b0	66,0,240,19	banner-r	title	Using Charge Skills
+2140@763b0	66,19,238,3	menu	title	-
+2140@763b0	110,22,194,1	menu	title	-
+2140@763b0	66,19,238,3	under	strip	2140@6d110:73,48
+2140@763b0	110,22,194,1	under	strip	2140@6d110:117,51
+2140@763b0	152,35,166,33	cap-l	caption	1. Hold □ to fill the\nCharge gauge
+2140@763b0	152,93,153,18	cap-l	caption	2. Release when full!
+2140@763b0	103,130,141,18	cap-l	caption	Gauge empties at once!
+2140@763b0	12,41,40,13	cap-w	caption	Banish
+2140@763b0	12,87,40,13	cap-w	caption	Banish
+2140@763b0	12,129,40,13	cap-w	caption	Banish
 2140@81370	66,0,240,20	banner-r	title	Using KeepOn Skills
-2140@81370	18,28,162,16	cap	caption	1. Press □ to activate!
-2140@81370	40,45,165,33	cap	caption	2. Effect lasts while\nyou hold it
-2140@81370	118,112,132,32	cap	caption	While active, the\ngauge drains!
-2140@81370	42,100,46,12	cap-w	caption	Shield Barrier
+2140@81370	140,21,130,3	menu	title	-
+2140@81370	19,26,160,18	cap-l	caption	1. Press □ to activate!
+2140@81370	41,44,163,34	cap-l	caption	2. Effect lasts while\nyou hold it
+2140@81370	118,110,134,34	cap-l	caption	While active, the\ngauge drains!
+2140@81370	39,101,55,13	cap-w	caption	Shield Barrier
 2140@88770	65,0,240,20	banner-r	title	Enemies Use Skills Too!
-2140@88770	18,114,164,34	cap	caption	At MAX, enemies may\nuse Skills too!
-2140@916a0	0,0,320,150	ygg	水辺地形の移動について (D14)	01413@5e250
-2140@96cd0	0,0,320,150	ygg	氷上地形の移動について (D14)	01413@63720
-2140@9c040	64,0,240,20	banner-r	title	Cannons
-2140@9c040	142,32,144,64	cap	caption	The cannon's owner deals\nmorale damage to all\nfoes in range\n(except at night)
+2140@88770	17,115,122,17	cap	caption	-
+2140@88770	17,132,162,17	cap	caption	-
+2140@88770	26,115,114,17	cap	caption	At MAX, enemies
+2140@88770	76,132,104,17	cap	caption	may use Skills too!
+2140@916a0	0,0,320,150	ygg	title	01413@5e250
+2140@96cd0	0,0,320,150	ygg	title	01413@63720
+2140@9c040	150,0,154,20	banner-r	title	Cannons
+2140@9c040	143,32,146,68	cap-l	caption	The cannon's owner deals\nmorale damage to all\nfoes in range\n(except at night)
 2140@a1ad0	66,0,240,20	banner-r	title	Catapults
-2140@a1ad0	98,88,164,46	cap	caption	A formation may include\na catapult\n(charges only)
+2140@a1ad0	170,20,60,1	menu	title	-
+2140@a1ad0	99,89,153,14	cap	caption	-
+2140@a1ad0	96,99,158,40	menu	caption	-
+2140@a1ad0	99,99,26,26	under	cell	2140@a1ad0:21,21
+2140@a1ad0	125,125,26,25	under	cell	2140@a1ad0:21,21
+2140@a1ad0	210,99,26,26	under	cell	2140@a1ad0:21,21
+2140@a1ad0	210,125,26,25	under	cell	2140@a1ad0:21,21
+2140@a1ad0	99,88,153,50	cap	caption	A formation may include\na catapult\n(charges only)
 2140@a7170	66,0,240,20	banner-r	title	How Links Extend
-2140@a7170	18,116,224,32	cap	caption	Units joining in extend the\nformation around them
+2140@a7170	186,20,60,1	menu	title	-
+2140@a7170	14,110,234,40	menu	caption	-
+2140@a7170	184,99,26,26	under	cell	2140@a7170:158,21
+2140@a7170	236,99,26,26	under	cell	2140@a7170:158,21
+2140@a7170	158,125,26,25	under	cell	2140@a7170:158,21
+2140@a7170	17,115,228,34	cap-l	caption	Units joining in extend the\nformation around them
 2140@ac890	66,0,240,20	banner-r	title	How Links Extend
-2140@ac890	85,26,53,16	cap	caption	+ Type
-2140@ac890	200,26,55,16	cap	caption	X Type
-2140@ac890	18,112,144,30	cap	caption	Each takes a smaller\nform of the formation
+2140@ac890	83,25,55,18	cap	caption	+ Type
+2140@ac890	201,25,54,18	cap	caption	X Type
+2140@ac890	17,111,148,34	cap-l	caption	Each takes a smaller\nform of the formation
 2140@b1420	65,0,240,20	banner-r	title	Moving on Desert Terrain
-2140@b1420	18,52,35,23	cap-w	caption	Desert
-2140@b1420	108,28,182,47	cap	caption	All but the "Flying" move\ntype go only 1 square\na turn on Desert
-2140@b1420	112,112,60,14	cap	caption	Move STOP
-2140@b1420	208,112,46,14	cap	caption	Can move
+2140@b1420	10,22,290,54	menu	砂漠 / caption	-
+2140@b1420	16,28,120,20	under	砂漠	3@486930:0,0
+2140@b1420	58,48,78,28	under	砂漠	3@486930:42,20
+2140@b1420	16,48,42,28	under	砂漠	3@486930:78,20,f
+2140@b1420	16,50,44,24	over	砂漠	Desert
+2140@b1420	140,26,164,47	cap	caption	All but the "Flying" move\ntype go only 1 square\na turn on Desert
+2140@b1420	112,109,74,18	cap	caption	Move STOP
+2140@b1420	203,109,57,18	cap	caption	Can move
 2140@b77a0	65,0,240,20	banner-r	title	Moving on Poison Swamp
-2140@b77a0	18,54,35,20	cap-w	caption	Poison Swamp
-2140@b77a0	95,26,205,46	cap	caption	As on Desert, all but the\n"Flying" move type go\n1 square a turn
-2140@b77a0	208,86,60,16	cap	caption	Move STOP
-2140@b77a0	108,110,160,32	cap	caption	Its "miasma" also deals\nmorale damage
+2140@b77a0	10,22,292,54	menu	毒沼 / caption	-
+2140@b77a0	16,28,120,20	under	毒沼	3@487cb0:0,0
+2140@b77a0	58,48,78,28	under	毒沼	3@487cb0:42,20
+2140@b77a0	16,48,42,28	under	毒沼	3@487cb0:78,20,f
+2140@b77a0	16,44,78,22	over	毒沼	Poison Swamp
+2140@b77a0	140,26,164,47	cap	caption	As on Desert, all but the\n"Flying" move type go\n1 square a turn
+2140@b77a0	207,85,74,18	cap-l	caption	Move STOP
+2140@b77a0	108,108,162,34	cap	caption	Its "miasma" also deals\nmorale damage
 2140@be590	65,0,240,20	banner-r	title	Moving on Snowfield Terrain
-2140@be590	18,56,35,18	cap-w	caption	Snowfield
-2140@be590	108,26,187,46	cap	caption	All but the "Flying" move\ntype go only 1 square\na turn on Snowfield
-2140@be590	112,110,60,14	cap	caption	Move STOP
-2140@be590	208,110,46,14	cap	caption	Can move
+2140@be590	10,21,290,54	menu	雪原 / caption	-
+2140@be590	16,21,120,20	under	雪原	3@490530:0,0
+2140@be590	58,41,78,28	under	雪原	3@490530:42,20
+2140@be590	16,41,42,28	under	雪原	3@490530:78,20,f
+2140@be590	16,37,78,22	over	雪原	Snowfield
+2140@be590	140,26,164,47	cap	caption	All but the "Flying" move\ntype go only 1 square\na turn on Snowfield
+2140@be590	110,109,75,18	cap	caption	Move STOP
+2140@be590	203,109,57,18	cap	caption	Can move
 2140@c4850	65,0,240,20	banner-r	title	Blizzard Damage
-2140@c4850	36,55,39,20	cap-w	caption	Snowpath
-2140@c4850	180,55,35,20	cap-w	caption	Snowfield
-2140@c4850	125,90,150,50	cap	caption	Night on Snowpath or\nSnowfield brings "Blizzard"\nmorale damage
+2140@c4850	30,52,47,30	menu	雪道	-
+2140@c4850	35,52,42,28	under	雪道	3@48f1b0:78,20,f
+2140@c4850	33,51,49,28	over	雪道	Snowy\nRoad
+2140@c4850	162,52,47,30	menu	雪原	-
+2140@c4850	167,52,42,28	under	雪原	3@490530:78,20,f
+2140@c4850	165,54,49,20	over	雪原	Snowfield
+2140@c4850	117,91,162,51	cap	caption	Night on Snowy Road or\nSnowfield brings "Blizzard"\nmorale damage
 2140@caa00	64,0,240,20	banner-r	title	Status Effects...
-2140@caa00	100,24,182,18	cap	caption	Morale damage + DEF down
-2140@caa00	100,51,172,18	cap	caption	Move down + ATK down
-2140@caa00	100,76,172,18	cap	caption	Can't move + no resistance in battle
-2140@caa00	100,102,88,16	cap	caption	Morale damage
+2140@caa00	98,28,206,18	cap-l	caption	Morale damage + DEF down
+2140@caa00	98,54,206,18	cap-l	caption	Move down + ATK down
+2140@caa00	98,80,206,18	cap-l	caption	Can't move + no resistance in battle
+2140@caa00	98,106,206,18	cap-l	caption	Morale damage
 2140@d0a00	64,0,240,20	banner-r	title	Status Effects...
-2140@d0a00	112,28,66,18	cap	caption	Can't move
-2140@d0a00	112,54,80,18	cap	caption	Move down
-2140@d0a00	112,80,173,18	cap	caption	Can't move + no Duel
+2140@d0a00	112,28,175,18	cap-l	caption	Can't move
+2140@d0a00	112,55,175,18	cap-l	caption	Move down
+2140@d0a00	112,80,175,18	cap-l	caption	Can't move + no Duel
 2140@d4770	59,0,240,20	banner-r	title	Ships
-2140@d4770	110,24,160,50	cap	caption	Waterside you normally\ncan't cross is passable\nwith a ship object
+2140@d4770	111,24,168,50	cap-l	caption	Waterside you normally\ncan't cross is passable\nwith a ship object
 2140@d4770	118,108,164,34	cap	caption	Passable\n(but you can't stop there)
 2140@d8e90	64,0,240,20	banner-r	title	Eater's Traits (Female)
-2140@d8e90	122,27,176,15	cap	caption	Charging: no counterattack
-2140@d8e90	122,52,188,16	cap	caption	Charged: can't counter
-2140@d8e90	122,78,172,16	cap	caption	Even against every unit
-2140@d8e90	122,104,188,16	cap	caption	Skills ignore the Ace Type
+2140@d8e90	121,31,190,18	cap-l	caption	Charging: no counterattack
+2140@d8e90	121,56,190,18	cap-l	caption	Charged: can't counter
+2140@d8e90	121,82,190,18	cap-l	caption	Even against every unit
+2140@d8e90	121,108,192,18	cap-l	caption	Skills ignore the Ace Type
 2140@de970	64,0,240,20	banner-r	title	Eater's Traits (Male)
-2140@de970	122,27,173,16	cap	caption	Advantage over every unit
-2140@de970	122,52,108,16	cap	caption	Can't use Skills
+2140@de970	121,31,173,18	cap-l	caption	Advantage over every unit
+2140@de970	121,56,173,18	cap-l	caption	Can't use Skills
 2140@e1d00	64,0,240,20	banner-r	title	Eater's Traits
-2140@e1d00	98,22,167,32	cap	caption	Formation type also\nchanges with the time of day
-2140@e70a0	65,0,240,20	banner-r	title	Mission Select
-2140@e70a0	128,32,58,32	cap	caption	L button\nR button
-2140@e70a0	190,40,110,16	cap	caption	: Select mission
-2140@e70a0	128,72,58,18	cap	caption	○ button
-2140@e70a0	190,72,108,18	cap	caption	: Start mission
+2140@e1d00	97,22,170,45	menu	caption	-
+2140@e1d00	79,51,25,25	under	cell	2140@e1d00:79,99
+2140@e1d00	128,51,25,25	under	cell	2140@e1d00:128,99
+2140@e1d00	231,51,25,25	under	cell	2140@e1d00:231,99
+2140@e1d00	152,27,24,24	under	cell	2140@e1d00:55,27
+2140@e1d00	231,27,25,24	under	cell	2140@e1d00:231,124
+2140@e1d00	99,26,167,34	cap	caption	Formation type also\nchanges with the time of day
+2140@e70a0	150,0,155,20	banner-r	title	Mission Select
+2140@e70a0	128,35,62,34	cap-l	caption	L button\nR button
+2140@e70a0	191,43,110,18	cap-l	caption	: Select mission
+2140@e70a0	126,76,65,18	cap-l	caption	○ button
+2140@e70a0	191,76,108,18	cap-l	caption	: Start mission
 2140@ed330	65,0,240,20	banner-r	title	Mission Select
-2140@ed330	215,42,75,16	cap	caption	Mission Name
-2140@ed330	215,78,93,16	cap	caption	Mission Summary
-2140@ed330	215,114,47,16	cap	caption	Difficulty
-2140@ed330	64,47,112,15	cap-w	夜盗を追え!	Chase the Bandits!
-2140@ed330	48,84,130,29	cap-w	ティエラに横行する夜盗を捕らえよ!	Catch the bandits\nrunning wild in Tiera!
-2140@ed330	98,119,27,10	cap-w	難易度	Level
-2140@ed330	50,67,137,8	paper	ティエラ・ニーベル街区	Tiera, Nibel Quarter
+2140@ed330	214,44,80,18	cap-l	caption	Mission Name
+2140@ed330	212,80,97,18	cap	caption	-
+2140@ed330	214,80,95,18	cap-l	caption	Mission Summary
+2140@ed330	212,117,60,18	cap-l	caption	Difficulty
+2140@ed330	66,46,94,16	cap-w	caption	Chase the Bandits!
+2140@ed330	47,83,131,30	cap-w	caption	Catch the bandits\nrunning wild in Tiera!
+2140@ed330	96,118,29,13	cap-w	caption	Level
+2140@ed330	50,66,137,10	paper	caption	Tiera, Nibel Quarter
 2140@f4a10	65,0,240,20	banner-r	title	Weapon Matchups (3)
-2140@f4a10	12,50,70,20	cap	caption	Bow wins!
-2140@f4a10	232,74,70,18	cap	caption	Staff wins!
-2140@f4a10	92,124,70,18	cap	caption	Tome wins!
+2140@f4a10	11,58,73,20	cap	caption	Bow wins!
+2140@f4a10	230,72,73,20	cap	caption	Staff wins!
+2140@f4a10	90,128,73,20	cap	caption	Tome wins!
 2140@f9dc0	65,0,240,20	banner-r	title	Weapon Matchups (4)
-2140@f9dc0	80,30,75,18	cap	caption	Scythe wins!
-2140@f9dc0	22,126,130,20	cap	caption	Even with Bow, Staff, Tome!
+2140@f9dc0	80,28,73,20	cap	caption	Scythe wins!
+2140@f9dc0	22,126,130,20	cap	caption	-
+2140@f9dc0	45,121,88,29	cap	caption	Even with Bow,\nStaff, Tome!
 2140@fe7a0	62,114,183,20	menu-c	caption	~ How to Play ~
 2702@494f0	40,3,90,18	menu	track	Angry Flame
 2702@49900	53,3,77,18	menu	track	Erosion

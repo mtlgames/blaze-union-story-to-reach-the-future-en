@@ -104,8 +104,9 @@ Row helpers: `tools/debug/gfx_grid.py` (list sheets, English from gfx.tsv or the
 shows the English; the ruler's y 0 is the top of the sprite, 26 px below its label), `gfx_inkrows.py` (tighten rows to the ink,
 needed in packed groups), `gfx_redo.py` (replace a label's rows), `near.py` (script records around a string). Sweep sizes in
 `index.tsv` are half the real size for many sheets: read `sprite.image(label).size`.
-Done 2026-11-07 (eighth session): credits 2112 (lone PTX, fixed canvases: small sizes, long names squeezed), tutorial 2140 (`cap`
-inpaints bright lettering and the outline joined to it, up to 9 px past the box), Sound Mode tracks 2702, chronicle titles, extras
+Done 2026-11-07 (eighth session): credits 2112 (lone PTX, fixed canvases: small sizes, long names squeezed), tutorial 2140 (redone for
+issue #10: `cap`, `cap-l`, `cap-w` erase only the caption's own yellow or white lettering in the box, `under` slides clean art of the
+same or another sprite beneath a cleared box; EN `-` rows erase first, then the English gets a box of its own), Sound Mode tracks 2702, chronicle titles, extras
 headers 2700@b5320, name list 2700@bb050, skill card captions 218-294, prompts 2683@67cb0 and 2687@bc60, 3@ff7e0, counters 3@f90c0
 (the game cuts `Chosen` and `Sortie` from a rect that starts right of the Japanese ink, so they sit 4-5 px in), move tags 2687@4e280.
 Done 2026-11-08 (ninth session): the equip bar's names are 2687@c860, the archive's only direct 8888 texture (fmt 3, no palette: the
